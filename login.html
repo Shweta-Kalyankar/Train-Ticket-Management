@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Login</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="corner-logo" title="Train Ticket Management" aria-hidden="true">
+    <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M12 2C7.58 2 4 3.12 4 5v8c0 1.1.9 2 2 2h1.5L6 18v1h2l1-1h6l1 1h2v-1l-1.5-3H18c1.1 0 2-.9 2-2V5c0-1.88-3.58-3-8-3zM6 7h12v4H6V7zM7 19a1 1 0 110-2 1 1 0 010 2zm10 0a1 1 0 110-2 1 1 0 010 2z"/></svg>
+  </div>
+  <header class="site-title">
+    <div class="brand"><div class="logo">TT</div><h1>Train Ticket Management System</h1></div>
+  </header>
+  <div class="container">
+    <div class="header">
+      <div class="brand">
+        <div class="logo">TT</div>
+        <h2>Welcome Back</h2>
+      </div>
+      <small class="muted">Sign in to manage bookings</small>
+    </div>
+
+    <div class="card" style="margin-top:12px">
+      <form id="loginForm">
+        <div class="form-row two">
+          <div>
+            <label for="loginUsername">Username</label>
+            <input type="text" id="loginUsername" placeholder="Username" required>
+          </div>
+          <div>
+            <label for="loginPassword">Password</label>
+            <input type="password" id="loginPassword" placeholder="Password" required>
+          </div>
+        </div>
+        <div style="margin-top:12px">
+          <button class="btn btn-primary" type="submit">Sign in</button>
+          <a href="register.html" class="btn btn-secondary btn-small" style="margin-left:8px;display:inline-block">Register</a>
+          <a href="admin_login.html" class="btn btn-secondary btn-small" style="margin-left:8px;display:inline-block">Admin Login</a>
+        </div>
+      </form>
+    </div>
+
+    <p class="footer">Tip: Admin account = <strong>admin</strong> / <strong>Admin@123</strong></p>
+  </div>
+  <script src="script.js"></script>
+</body>
+</html>

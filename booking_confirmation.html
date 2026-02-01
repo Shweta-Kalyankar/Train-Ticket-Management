@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Booking Confirmation</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="corner-logo" title="Train Ticket Management" aria-hidden="true">
+    <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M12 2C7.58 2 4 3.12 4 5v8c0 1.1.9 2 2 2h1.5L6 18v1h2l1-1h6l1 1h2v-1l-1.5-3H18c1.1 0 2-.9 2-2V5c0-1.88-3.58-3-8-3zM6 7h12v4H6V7zM7 19a1 1 0 110-2 1 1 0 010 2zm10 0a1 1 0 110-2 1 1 0 010 2z"/></svg>
+  </div>
+  <header class="site-title">
+    <div class="brand"><div class="logo">TT</div><h1>Train Ticket Management System</h1></div>
+  </header>
+  <div class="container">
+    <div class="header">
+      <div class="brand"><div class="logo">TT</div><h2>Booking Confirmation</h2></div>
+      <small class="muted">Review details and confirm your booking</small>
+    </div>
+
+    <div class="card" style="margin-top:12px">
+      <div id="pendingDetails"></div>
+      <div style="margin-top:12px">
+        <button class="btn btn-primary" onclick="confirmPendingBooking()">Confirm Booking</button>
+        <button class="btn btn-secondary" onclick="cancelPendingBooking()">Cancel & Go Back</button>
+      </div>
+      <p style="margin-top:10px"><a href="customer.html">Back to Portal</a></p>
+    </div>
+  </div>
+  <script>
+    // Show pending booking details
+    (function(){
+      const pending = JSON.parse(localStorage.getItem('pendingBooking') || 'null');
+      const el = document.getElementById('pendingDetails');
+      if (!pending) {
+        el.innerHTML = '<p>No pending booking found. <a href="customer.html#book">Go to Book</a></p>';
+      } else {
+        el.innerHTML = `
+          <p><strong>Booking ID:</strong> ${pending.id}</p>
+          <p><strong>User:</strong> ${pending.user} (${pending.name})</p>
+          <p><strong>Mobile:</strong> ${pending.mobile}</p>
+          <p><strong>Train:</strong> ${pending.trainNumber} - ${pending.trainName}</p>
+          <p><strong>Route:</strong> ${pending.from} → ${pending.to}</p>
+          <p><strong>Class:</strong> ${pending.category}</p>
+          <p><strong>Passengers:</strong> ${pending.count}</p>
+          <p><strong>Date:</strong> ${pending.date}</p>
+          <p><strong>Total Price:</strong> ₹${pending.totalPrice}</p>
+        `;
+      }
+    })();
+  </script>
+  <script src="script.js"></script>
+</body>
+</html>
